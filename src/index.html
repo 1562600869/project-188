@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Spinner - 组件演示</title>
+  <link rel="stylesheet" href="spinner.css">
+  <style>
+    /* Demo page styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f9fafb;
+      color: #1f2937;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 40px;
+    }
+
+    .section {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .demo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-item span {
+      font-size: 13px;
+      color: #6b7280;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Loading Spinner</h1>
+  <p class="subtitle">CSS 加载动画组件演示</p>
+
+  <!-- 1. Size Variants -->
+  <div class="section">
+    <h2>尺寸变体 (Size Variants)</h2>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="spinner spinner--sm"></div>
+        <span>sm (20px)</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner--md"></div>
+        <span>md (40px)</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner--lg"></div>
+        <span>lg (64px)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Color Override -->
+  <div class="section">
+    <h2>颜色覆盖 (Color Override)</h2>
+    <div class="color-grid">
+      <div class="demo-item">
+        <div class="spinner spinner--md" style="--spinner-color: #ef4444;"></div>
+        <span>Red</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner--md" style="--spinner-color: #10b981;"></div>
+        <span>Green</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner--md" style="--spinner-color: #8b5cf6;"></div>
+        <span>Purple</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner--md" style="--spinner-color: #f59e0b; --spinner-track-color: #fef3c7;"></div>
+        <span>Amber</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Default (no variant class) -->
+  <div class="section">
+    <h2>默认样式 (Default)</h2>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="spinner"></div>
+        <span>.spinner (default md)</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
