@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Spinner 组件使用文档</title>
+  <link rel="stylesheet" href="spinner.css">
+  <style>
+    /* 页面基础样式 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      line-height: 1.7;
+    }
+
+    .doc-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      border-bottom: 3px solid #3b82f6;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 48px 0 16px;
+      color: #0f172a;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      bottom: 2px;
+      width: 4px;
+      background: #3b82f6;
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 28px 0 10px;
+      color: #334155;
+    }
+
+    p, li {
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 12px 0 20px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .demo-box {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 28px 32px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin: 16px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .demo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 24px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    td code {
+      font-size: 0.85em;
+    }
+
+    .subtitle {
+      color: #64748b;
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .note {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-container">
+
+    <!-- ==================== 标题 ==================== -->
+    <h1>Loading Spinner 组件</h1>
+    <p class="subtitle">轻量级纯 CSS 加载动画组件，支持三种尺寸和自定义颜色。</p>
+
+    <!-- ==================== 快速开始 ==================== -->
+    <h2>快速开始</h2>
+    <p>引入 <code>spinner.css</code> 后，只需在页面中放置一个带有 <code>.spinner</code> 类的 <code>&lt;div&gt;</code> 即可：</p>
+
+    <pre><code>&lt;link rel="stylesheet" href="spinner.css"&gt;
+
+&lt;div class="spinner spinner-md"&gt;&lt;/div&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="demo-item">
+        <div class="spinner spinner-md"></div>
+        <span class="demo-label">默认效果</span>
+      </div>
+    </div>
+
+    <!-- ==================== 旋转动画 ==================== -->
+    <h2>旋转动画实现</h2>
+    <p>Spinner 使用 CSS <code>@keyframes</code> 实现 360° 匀速旋转动画。动画名称为 <code>spinner-rotate</code>，核心原理如下：</p>
+
+    <pre><code>@keyframes spinner-rotate {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}</code></pre>
+
+    <p>动画通过 <code>border</code> 技巧实现"缺口圆环"视觉效果——将 <code>border-color</code> 设置为 <strong>一段有色、三段透明</strong>，配合 <code>border-radius: 50%</code> 形成弧形缺口，旋转时即产生加载转圈动画。</p>
+
+    <h3>动画参数</h3>
+    <table>
+      <thead>
+        <tr><th>属性</th><th>值</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>animation-name</code></td><td><code>spinner-rotate</code></td><td>360° 旋转关键帧</td></tr>
+        <tr><td><code>animation-duration</code></td><td><code>0.75s</code></td><td>单圈旋转耗时</td></tr>
+        <tr><td><code>animation-timing-function</code></td><td><code>linear</code></td><td>匀速旋转</td></tr>
+        <tr><td><code>animation-iteration-count</code></td><td><code>infinite</code></td><td>无限循环</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      如需调整旋转速度，可覆盖 <code>animation-duration</code>，例如 <code>animation-duration: 1.2s;</code> 使旋转更缓慢。
+    </div>
+
+    <!-- ==================== 尺寸变体 ==================== -->
+    <h2>尺寸变体</h2>
+    <p>组件提供三种预设尺寸，通过附加类名切换：</p>
+
+    <table>
+      <thead>
+        <tr><th>类名</th><th>尺寸</th><th>边框宽度</th><th>适用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.spinner-sm</code></td><td>20 × 20 px</td><td>2px</td><td>按钮内、行内文字旁</td></tr>
+        <tr><td><code>.spinner-md</code></td><td>40 × 40 px</td><td>4px</td><td>卡片、模态框</td></tr>
+        <tr><td><code>.spinner-lg</code></td><td>64 × 64 px</td><td>6px</td><td>全页加载、空状态</td></tr>
+      </tbody>
+    </table>
+
+    <h3>示例</h3>
+    <pre><code>&lt;!-- 小尺寸 --&gt;
+&lt;div class="spinner spinner-sm"&gt;&lt;/div&gt;
+
+&lt;!-- 中尺寸（推荐默认） --&gt;
+&lt;div class="spinner spinner-md"&gt;&lt;/div&gt;
+
+&lt;!-- 大尺寸 --&gt;
+&lt;div class="spinner spinner-lg"&gt;&lt;/div&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="demo-item">
+        <div class="spinner spinner-sm"></div>
+        <span class="demo-label">sm · 20px</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner-md"></div>
+        <span class="demo-label">md · 40px</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner-lg"></div>
+        <span class="demo-label">lg · 64px</span>
+      </div>
+    </div>
+
+    <!-- ==================== 颜色覆盖 ==================== -->
+    <h2>颜色覆盖</h2>
+    <p>Spinner 默认使用蓝色 <code>#3b82f6</code>。你可以通过覆盖 <code>border-color</code> 中的 CSS 变量 <code>--spinner-color</code> 来自定义颜色：</p>
+
+    <h3>方式一：行内样式覆盖</h3>
+    <pre><code>&lt;div class="spinner spinner-md"
+     style="--spinner-color: #ef4444;"&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo-box">
+      <div class="demo-item">
+        <div class="spinner spinner-md" style="--spinner-color: #ef4444;"></div>
+        <span class="demo-label">红色</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner-md" style="--spinner-color: #22c55e;"></div>
+        <span class="demo-label">绿色</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner-md" style="--spinner-color: #f59e0b;"></div>
+        <span class="demo-label">橙色</span>
+      </div>
+      <div class="demo-item">
+        <div class="spinner spinner-md" style="--spinner-color: #8b5cf6;"></div>
+        <span class="demo-label">紫色</span>
+      </div>
+    </div>
+
+    <h3>方式二：CSS 类覆盖</h3>
+    <pre><code>/* 在你的样式表中 */
+.spinner-success {
+  --spinner-color: #22c55e;
+}
+
+.spinner-danger {
+  --spinner-color: #ef4444;
+}</code></pre>
+
+    <pre><code>&lt;div class="spinner spinner-md spinner-success"&gt;&lt;/div&gt;
+&lt;div class="spinner spinner-md spinner-danger"&gt;&lt;/div&gt;</code></pre>
+
+    <h3>方式三：继承父级变量</h3>
+    <p>由于 <code>--spinner-color</code> 是 CSS 自定义属性，它会沿 DOM 树向下继承。因此你也可以在父容器上设置：</p>
+
+    <pre><code>.dark-panel {
+  --spinner-color: #ffffff;
+}
+
+&lt;div class="dark-panel"&gt;
+  &lt;div class="spinner spinner-lg"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="demo-box" style="background:#1e293b;">
+      <div class="demo-item" style="--spinner-color: #ffffff;">
+        <div class="spinner spinner-lg"></div>
+        <span class="demo-label" style="color:#94a3b8;">深色背景 · 白色</span>
+      </div>
+    </div>
+
+    <!-- ==================== 常见用法 ==================== -->
+    <h2>常见用法</h2>
+
+    <h3>按钮加载状态</h3>
+    <pre><code>&lt;button disabled&gt;
+  &lt;div class="spinner spinner-sm" style="--spinner-color: #fff;"&gt;&lt;/div&gt;
+  加载中…
+&lt;/button&gt;</code></pre>
+
+    <div class="demo-box">
+      <button disabled style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:#3b82f6;color:#fff;border:none;border-radius:6px;font-size:0.95rem;cursor:not-allowed;opacity:0.8;">
+        <div class="spinner spinner-sm" style="--spinner-color: #ffffff;"></div>
+        加载中…
+      </button>
+    </div>
+
+    <h3>居中全屏加载</h3>
+    <pre><code>&lt;div style="display:flex;justify-content:center;align-items:center;height:100vh;"&gt;
+  &lt;div class="spinner spinner-lg"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <!-- ==================== API 参考 ==================== -->
+    <h2>API 参考</h2>
+
+    <h3>CSS 类名</h3>
+    <table>
+      <thead>
+        <tr><th>类名</th><th>必须</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.spinner</code></td><td><span class="tag">必须</span></td><td>基础类，提供动画和边框样式</td></tr>
+        <tr><td><code>.spinner-sm</code></td><td>可选</td><td>小尺寸 20px</td></tr>
+        <tr><td><code>.spinner-md</code></td><td>可选</td><td>中尺寸 40px</td></tr>
+        <tr><td><code>.spinner-lg</code></td><td>可选</td><td>大尺寸 64px</td></tr>
+      </tbody>
+    </table>
+
+    <h3>CSS 变量</h3>
+    <table>
+      <thead>
+        <tr><th>变量名</th><th>默认值</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--spinner-color</code></td><td><code>#3b82f6</code></td><td>圆环主色（border-color 可见弧段颜色）</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:48px;color:#94a3b8;font-size:0.85rem;text-align:center;">Loading Spinner 组件 · 纯 CSS · 无依赖</p>
+  </div>
+</body>
+</html>
